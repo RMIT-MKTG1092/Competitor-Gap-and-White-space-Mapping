@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Competitor Gap and White-space Mapping</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: #24292e;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #ffffff;
+        }
+        .header {
+            background: #ffffff;
+            color: #8B0000;
+            padding: 30px;
+            border: 2px solid #8B0000;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 2.5em;
+            font-weight: 600;
+            color: #8B0000;
+        }
+        .subtitle {
+            font-size: 1.1em;
+            margin-top: 10px;
+            color: #8B0000;
+            opacity: 0.8;
+        }
+        .form-container {
+            background: #f8f9fa;
+            border: 1px solid #e1e4e8;
+            border-radius: 10px;
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+        .section {
+            background: white;
+            border: 1px solid #e1e4e8;
+            border-radius: 8px;
+            padding: 25px;
+            margin-bottom: 25px;
+        }
+        .section h2 {
+            color: #8B0000;
+            margin-top: 0;
+            font-size: 1.5em;
+            border-bottom: 2px solid #e1e4e8;
+            padding-bottom: 10px;
+        }
+        .section h3 {
+            color: #586069;
+            font-size: 1.2em;
+            margin-top: 25px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #24292e;
+        }
+        input[type="text"], textarea, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #d1d5da;
+            border-radius: 6px;
+            font-size: 14px;
+            font-family: inherit;
+            box-sizing: border-box;
+        }
+        input[type="text"]:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: #8B0000;
+            box-shadow: 0 0 0 3px rgba(139, 0, 0, 0.1);
+        }
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+        .large-textarea {
+            min-height: 150px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: white;
+        }
+        th, td {
+            border: 1px solid #d1d5da;
+            padding: 12px;
+            text-align: left;
+            vertical-align: top;
+        }
+        th {
+            background-color: #f6f8fa;
+            font-weight: 600;
+            color: #24292e;
+        }
+        td input, td select, td textarea {
+            border: none;
+            padding: 8px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+        .btn-container {
+            text-align: center;
+            margin: 30px 0;
+        }
+        .btn-red {
+            background: #8B0000;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            margin: 0 10px;
+            transition: background-color 0.2s;
+        }
+        .btn-red:hover {
+            background: #A52A2A;
+        }
+        .instructions {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+        }
+        .instructions h3 {
+            color: #856404;
+            margin-top: 0;
+        }
+        .checklist {
+            background: #d1ecf1;
+            border: 1px solid #bee5eb;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 25px;
+        }
+        .checkbox-item {
+            margin: 8px 0;
+        }
+        .checkbox-item input[type="checkbox"] {
+            margin-right: 10px;
+            width: auto;
+        }
+        .prompt-questions {
+            background: #e7f3ff;
+            border-left: 4px solid #8B0000;
+            padding: 15px;
+            margin: 15px 0;
+        }
+        .prompt-questions h4 {
+            margin-top: 0;
+            color: #8B0000;
+        }
+        .gate1-box {
+            background: #fff5f5;
+            border: 2px solid #8B0000;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        .gate1-box h4 {
+            color: #8B0000;
+            margin-top: 0;
+        }
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+            .header h1 {
+                font-size: 2em;
+            }
+            table {
+                font-size: 14px;
+            }
+            th, td {
+                padding: 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Competitor Gap and White-space Mapping</h1>
+        <div class="subtitle">From who competes to where we can win</div>
+    </div>
+
+    <div class="instructions">
+        <h3>Instructions</h3>
+        <p><strong>Purpose:</strong> Map direct and indirect rivals, then reveal unmet needs and under-served micro-spaces that your brand could own.</p>
+        <p><strong>Reminder:</strong> Bring your chosen product segment and category definition. Use evidence from PESTLE, Five Forces and SWOT. Cite sources.</p>
+        <p><strong>Note:</strong> We write consumer segment when we mean people, and product segment when we mean the slice of the market by offer or format.</p>
+    </div>
+
+    <form id="competitorForm" class="form-container">
+        <div class="section">
+            <h2>Student Information</h2>
+            <div class="form-group">
+                <label for="studentName">Student Name:</label>
+                <input type="text" id="studentName" name="studentName" required>
+            </div>
+            <div class="form-group">
+                <label for="studentId">Student ID:</label>
+                <input type="text" id="studentId" name="studentId" required>
+            </div>
+            <div class="form-group">
+                <label for="submissionDate">Submission Date:</label>
+                <input type="text" id="submissionDate" name="submissionDate" value="Monday, August 11, 2025" required>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Background Context</h2>
+            <div class="form-group">
+                <label for="productSegment">Chosen Product Segment (from Week 4.6):</label>
+                <input type="text" id="productSegment" name="productSegment" placeholder="Enter your selected product segment from previous analysis..." required>
+            </div>
+            <div class="form-group">
+                <label for="categoryDefinition">Category Definition (from Week 4.6):</label>
+                <textarea id="categoryDefinition" name="categoryDefinition" placeholder="Paste your category definition with clear boundaries..." required></textarea>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Step 1: Competitor Landscape Analysis</h2>
+            <div class="prompt-questions">
+                <h4>Consider These Elements:</h4>
+                <ul>
+                    <li>Direct and indirect competitors in the product segment</li>
+                    <li>Price, pack or format, channels and positioning claims</li>
+                    <li>Regulatory or supply constraints that shape offers</li>
+                </ul>
+            </div>
+            
+            <h3>Feature and Benefit Matrix</h3>
+            <table id="competitorMatrix">
+                <thead>
+                    <tr>
+                        <th>Brand or SKU</th>
+                        <th>Key Features</th>
+                        <th>Promised Benefits</th>
+                        <th>Price or Pack</th>
+                        <th>Channel</th>
+                        <th>Source Link</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><input type="text" name="competitor1_brand" placeholder="Competitor A"></td>
+                        <td><textarea name="competitor1_features" placeholder="Feature set"></textarea></td>
+                        <td><textarea name="competitor1_benefits" placeholder="Benefit claims"></textarea></td>
+                        <td><input type="text" name="competitor1_price" placeholder="$ per unit, size"></td>
+                        <td><input type="text" name="competitor1_channel" placeholder="Grocery, D2C, pharmacy, etc"></td>
+                        <td><input type="text" name="competitor1_source" placeholder="URL"></td>
+                    </tr>
+                    <tr>
+                        <td><input type="text" name="competitor2_brand" placeholder="Competitor B"></td>
+                        <td><textarea name="competitor2_features" placeholder="Feature set"></textarea></td>
+                        <td><textarea name="competitor2_benefits" placeholder="Benefit claims"></textarea></td>
+                        <td><input type="text" name="competitor2_price" placeholder="$ per unit, size"></td>
+                        <td><input type="text" name="competitor2_channel" placeholder="Online marketplace, specialty, etc"></td>
+                        <td><input type="text" name="competitor2_source" placeholder="URL"></td>
+                    </tr>
+                    <tr>
+                        <td><input type="text" name="competitor3_brand" placeholder="Competitor C"></td>
+                        <td><textarea name="competitor3_features" placeholder="Feature set"></textarea></td>
+                        <td><textarea name="competitor3_benefits" placeholder="Benefit claims"></textarea></td>
+                        <td><input type="text" name="competitor3_price" placeholder="$ per unit, size"></td>
+                        <td><input type="text" name="competitor3_channel" placeholder="Channel"></td>
+                        <td><input type="text" name="competitor3_source" placeholder="URL"></td>
+                    </tr>
+                    <tr>
+                        <td><input type="text" name="competitor4_brand" placeholder="Competitor D"></td>
+                        <td><textarea name="competitor4_features" placeholder="Feature set"></textarea></td>
+                        <td><textarea name="competitor4_benefits" placeholder="Benefit claims"></textarea></td>
+                        <td><input type="text" name="competitor4_price" placeholder="$ per unit, size"></td>
+                        <td><input type="text" name="competitor4_channel" placeholder="Channel"></td>
+                        <td><input type="text" name="competitor4_source" placeholder="URL"></td>
+                    </tr>
+                    <tr>
+                        <td><input type="text" name="competitor5_brand" placeholder="Competitor E (Optional)"></td>
+                        <td><textarea name="competitor5_features" placeholder="Feature set"></textarea></td>
+                        <td><textarea name="competitor5_benefits" placeholder="Benefit claims"></textarea></td>
+                        <td><input type="text" name="competitor5_price" placeholder="$ per unit, size"></td>
+                        <td><input type="text" name="competitor5_channel" placeholder="Channel"></td>
+                        <td><input type="text" name="competitor5_source" placeholder="URL"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="section">
+            <h2>Step 2: Gap Analysis</h2>
+            <div class="prompt-questions">
+                <h4>Ask Yourself:</h4>
+                <ul>
+                    <li>Who over-serves with features people do not value?</li>
+                    <li>Where is access, format or price the real barrier?</li>
+                    <li>What can we deliver fast that rivals cannot copy easily?</li>
+                </ul>
+            </div>
+            
+            <h3>White-space Opportunity Map</h3>
+            <table id="whitespaceMatrix">
+                <thead>
+                    <tr>
+                        <th>Under-served Need or Occasion (Consumer Segment)</th>
+                        <th>What Exists Now (Offers in Product Segment)</th>
+                        <th>Gap Description (Feature, Benefit, Access, Price)</th>
+                        <th>Directional Opportunity (How We Could Play)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><textarea name="opportunity1_need" placeholder="Occasion or need in consumer segment"></textarea></td>
+                        <td><textarea name="opportunity1_exists" placeholder="Current brands and offers"></textarea></td>
+                        <td><textarea name="opportunity1_gap" placeholder="What is missing or poor"></textarea></td>
+                        <td><textarea name="opportunity1_direction" placeholder="Opportunity angle to test"></textarea></td>
+                    </tr>
+                    <tr>
+                        <td><textarea name="opportunity2_need" placeholder="Second need or occasion"></textarea></td>
+                        <td><textarea name="opportunity2_exists" placeholder="Current offers"></textarea></td>
+                        <td><textarea name="opportunity2_gap" placeholder="Gap"></textarea></td>
+                        <td><textarea name="opportunity2_direction" placeholder="Angle"></textarea></td>
+                    </tr>
+                    <tr>
+                        <td><textarea name="opportunity3_need" placeholder="Optional: Third opportunity"></textarea></td>
+                        <td><textarea name="opportunity3_exists" placeholder="Current offers"></textarea></td>
+                        <td><textarea name="opportunity3_gap" placeholder="Gap"></textarea></td>
+                        <td><textarea name="opportunity3_direction" placeholder="Angle"></textarea></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="section">
+            <h2>Step 3: White-space Selection & Gate 1 Assessment</h2>
+            <div class="gate1-box">
+                <h4>Gate 1 Lens</h4>
+                <ul>
+                    <li>Is the space attractive and sizeable now?</li>
+                    <li>Can our brand credibly win within 12 to 18 months?</li>
+                    <li>What risks and dependencies must be managed?</li>
+                </ul>
+            </div>
+            
+            <div class="form-group">
+                <label for="selectedWhitespace">We propose to target this white-space:</label>
+                <input type="text" id="selectedWhitespace" name="selectedWhitespace" placeholder="Name your chosen white-space opportunity" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="whitespaceRationale">Why this space suits our brand fit, feasibility and timing (Three sentence case for Gate 1):</label>
+                <textarea id="whitespaceRationale" name="whitespaceRationale" class="large-textarea" placeholder="Provide detailed rationale covering: 1) Why the space is attractive and sizeable, 2) How our brand can credibly win within 12-18 months, 3) Key risks and dependencies to manage" required></textarea>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Additional Analysis</h2>
+            <h3>Key Insights:</h3>
+            <div class="form-group">
+                <label for="keyInsights">Key insights from competitor analysis:</label>
+                <textarea id="keyInsights" name="keyInsights" class="large-textarea" placeholder="Summarize key findings from your competitor landscape and gap analysis..."></textarea>
+            </div>
+            
+            <h3>References (Harvard Format):</h3>
+            <div class="form-group">
+                <label for="references">References:</label>
+                <textarea id="references" name="references" class="large-textarea" placeholder="List all sources used including screenshots and retailer pages (if dated). Use Harvard referencing format."></textarea>
+            </div>
+        </div>
+
+        <div class="checklist">
+            <h3>Submission Checklist:</h3>
+            <div class="checkbox-item">
+                <input type="checkbox" id="check1"> <label for="check1">5-8 competitors listed across direct and indirect sets</label>
+            </div>
+            <div class="checkbox-item">
+                <input type="checkbox" id="check2"> <label for="check2">Feature and benefit view built with price/pack and channel notes</label>
+            </div>
+            <div class="checkbox-item">
+                <input type="checkbox" id="check3"> <label for="check3">Gaps identified by comparing to consumer segment needs</label>
+            </div>
+            <div class="checkbox-item">
+                <input type="checkbox" id="check4"> <label for="check4">White-space opportunities mapped with directional plays</label>
+            </div>
+            <div class="checkbox-item">
+                <input type="checkbox" id="check5"> <label for="check5">Selected white-space stress tested for size, win ability and speed</label>
+            </div>
+            <div class="checkbox-item">
+                <input type="checkbox" id="check6"> <label for="check6">Three sentence Gate 1 case provided</label>
+            </div>
+            <div class="checkbox-item">
+                <input type="checkbox" id="check7"> <label for="check7">All claims linked to sources with URLs</label>
+            </div>
+            <div class="checkbox-item">
+                <input type="checkbox" id="check8"> <label for="check8">Harvard referencing used throughout</label>
+            </div>
+            <div class="checkbox-item">
+                <input type="checkbox" id="check9"> <label for="check9">Analysis connects to PESTLE, Five Forces and SWOT evidence</label>
+            </div>
+            <div class="checkbox-item">
+                <input type="checkbox" id="check10"> <label for="check10">Ready to export to Word for Assessment 1</label>
+            </div>
+        </div>
+
+        <div class="btn-container">
+            <button type="button" class="btn-red" onclick="exportToWord()">Export to Word</button>
+        </div>
+    </form>
+
+    <script>
+        function exportToWord() {
+            const form = document.getElementById('competitorForm');
+            const formData = new FormData(form);
+            
+            let output = `Competitor Gap and White-space Mapping
+Student: ${formData.get('studentName')}
+Student ID: ${formData.get('studentId')}
+Date: ${formData.get('submissionDate')}
+
+Background Context
+Product Segment: ${formData.get('productSegment')}
+Category Definition: ${formData.get('categoryDefinition')}
+
+Competitor Landscape Analysis
+
+Feature and Benefit Matrix
+
+| Brand or SKU | Key Features | Promised Benefits | Price or Pack | Channel | Source Link |
+|--------------|-------------|------------------|---------------|---------|-------------|`;
+
+            // Add competitor matrix rows
+            for (let i = 1; i <= 5; i++) {
+                const brand = formData.get(`competitor${i}_brand`);
+                if (brand) {
+                    output += `\n| ${brand} | ${formData.get(`competitor${i}_features`)} | ${formData.get(`competitor${i}_benefits`)} | ${formData.get(`competitor${i}_price`)} | ${formData.get(`competitor${i}_channel`)} | ${formData.get(`competitor${i}_source`)} |`;
+                }
+            }
+
+            output += `
+
+White-space Opportunity Map
+
+| Under-served Need or Occasion | What Exists Now | Gap Description | Directional Opportunity |
+|------------------------------|-----------------|-----------------|------------------------|`;
+
+            // Add whitespace matrix rows
+            for (let i = 1; i <= 3; i++) {
+                const need = formData.get(`opportunity${i}_need`);
+                if (need) {
+                    output += `\n| ${need} | ${formData.get(`opportunity${i}_exists`)} | ${formData.get(`opportunity${i}_gap`)} | ${formData.get(`opportunity${i}_direction`)} |`;
+                }
+            }
+
+            output += `
+
+Selected White-space and Rationale
+
+We propose to target this white-space: ${formData.get('selectedWhitespace')}
+
+Why this space suits our brand fit, feasibility and timing:
+${formData.get('whitespaceRationale')}
+
+Key Insights
+${formData.get('keyInsights')}
+
+References
+${formData.get('references')}`;
+
+            if (output) {
+                // Create a blob with the content
+                const blob = new Blob([output], { type: 'application/msword' });
+                const url = URL.createObjectURL(blob);
+                
+                // Create a temporary link and click it to download
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = 'Competitor_Gap_Whitespace_Analysis.doc';
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                URL.revokeObjectURL(url);
+                
+                alert('Analysis exported to Word document!');
+            } else {
+                alert('Please fill out the form first.');
+            }
+        }
+
+        // Auto-save to localStorage
+        function saveFormData() {
+            const form = document.getElementById('competitorForm');
+            const formData = new FormData(form);
+            const data = {};
+            for (let [key, value] of formData.entries()) {
+                data[key] = value;
+            }
+            localStorage.setItem('competitorAnalysis', JSON.stringify(data));
+        }
+
+        // Load saved data
+        function loadFormData() {
+            const savedData = localStorage.getItem('competitorAnalysis');
+            if (savedData) {
+                const data = JSON.parse(savedData);
+                for (let key in data) {
+                    const element = document.querySelector(`[name="${key}"]`);
+                    if (element) {
+                        element.value = data[key];
+                    }
+                }
+            }
+        }
+
+        // Save form data on input
+        document.getElementById('competitorForm').addEventListener('input', saveFormData);
+
+        // Load saved data on page load
+        window.addEventListener('load', loadFormData);
+    </script>
+</body>
+</html>
